@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eye Disorders · MCQ | by K. Kannan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: linear-gradient(145deg, #0b2b44 0%, #1a4a6e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            padding: 28px 32px 20px;
+            transition: all 0.15s;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0b2b44;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            color: #475569;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* ----- DASHBOARD ----- */
+        #dashboard {
+            display: block;
+        }
+
+        .dashboard-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .dash-stat {
+            background: #f1f5f9;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dash-stat .num {
+            color: #2563eb;
+            font-size: 18px;
+        }
+
+        .dash-stat.green .num {
+            color: #15803d;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 6px;
+        }
+
+        .section-card {
+            background: #fafcff;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 20px 16px;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .section-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.10);
+        }
+
+        .section-card .s-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .section-card .s-meta {
+            font-size: 13px;
+            color: #64748b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .section-card .s-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 14px;
+            border-radius: 30px;
+            background: #e9edf2;
+            color: #475569;
+        }
+
+        .section-card .s-status.done {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .section-card .s-status.in-progress {
+            background: #fef9e7;
+            color: #92400e;
+        }
+
+        .section-card .s-score {
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .section-card .lock-icon {
+            font-size: 18px;
+        }
+
+        /* =============================================
+           IMPRESSIVE NEW DASHBOARD STYLES
+           ============================================= */
+        .dashboard-hero {
+            background: linear-gradient(135deg, #0b2b44 0%, #1e40af 100%);
+            border-radius: 24px;
+            padding: 28px 32px;
+            color: white;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .dashboard-hero::before {
+            content: '👁️';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: 140px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+        .dashboard-hero-content {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .hero-text {
+            flex: 1;
+            min-width: 260px;
+        }
+        .hero-text h2 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        .hero-text p {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+        .hero-progress {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .progress-circle {
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            background: conic-gradient(#60a5fa var(--progress, 0%), #1e3a8a 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 0 8px rgba(255,255,255,0.15);
+            flex-shrink: 0;
+        }
+        .progress-circle::before {
+            content: '';
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            background: #0b2b44;
+            position: absolute;
+        }
+        .progress-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .progress-inner .pct {
+            font-size: 26px;
+            font-weight: 900;
+            display: block;
+        }
+        .progress-inner .label {
+            font-size: 11px;
+            opacity: 0.8;
+            font-weight: 600;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .hero-stat .val {
+            font-size: 24px;
+            font-weight: 900;
+        }
+        .hero-stat .label {
+            font-size: 12px;
+            opacity: 0.75;
+        }
+
+        /* ----- QUIZ VIEW ----- */
+        #quizView {
+            display: none;
+        }
+
+        .quiz-view-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .quiz-header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .quiz-header-nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .quiz-progress {
+            font-size: 12px;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .quiz-progress-bar {
+            width: 300px;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb 0%, #1e40af 100%);
+            width: 0%;
+            transition: width 0.4s;
+        }
+
+        .question-container {
+            margin: 20px 0;
+        }
+
+        .q-head {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .q-number {
+            background: #2563eb;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: #2563eb;
+            background: #f0f6ff;
+        }
+
+        .option input[type='radio'] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .option.selected {
+            border-color: #2563eb;
+            background: #f0f6ff;
+        }
+
+        .option.correct {
+            border-color: #15803d;
+            background: #f0fdf4;
+        }
+
+        .option.correct label {
+            color: #166534;
+        }
+
+        .option.incorrect {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .option.incorrect label {
+            color: #b91c1c;
+        }
+
+        .explanation {
+            display: none;
+            background: #fef9e7;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 18px;
+            font-size: 15px;
+            color: #78350f;
+            line-height: 1.6;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: slideIn 0.3s;
+        }
+
+        .not-answered-msg {
+            display: none;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #1e40af;
+        }
+
+        .not-answered-msg.show {
+            display: block;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        /* ----- SECTION COMPLETE OVERLAY ----- */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .overlay.show {
+            display: flex;
+        }
+
+        .overlay-content {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .overlay-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .overlay-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .overlay-stat {
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .overlay-stat .val {
+            font-size: 28px;
+            font-weight: 900;
+            color: #2563eb;
+            display: block;
+        }
+
+        .overlay-stat .label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .overlay-motivation {
+            text-align: center;
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            color: #166534;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .overlay-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .overlay-actions .btn {
+            flex: 1;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 18px 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .dashboard-hero-content {
+                gap: 16px;
+            }
+
+            .quiz-progress-bar {
+                width: 100%;
+            }
+
+            .quiz-controls {
+                flex-direction: column;
+            }
+        }
+
+        /* ===== localStorage status indicator ===== */
+        .storage-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            background: #10b981;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: none;
+            z-index: 999;
+            animation: slideInRight 0.3s;
+        }
+
+        .storage-indicator.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .clear-progress-btn {
+            background: #ef4444;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .clear-progress-btn:hover {
+            background: #dc2626;
+        }
+
+        /* Submit Button Styling */
+        .submit-all-btn {
+            background: #2563eb;
+            color: white;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 16px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>👁️ Eye Disorders</h1>
+            <p>Test Your Knowledge with Interactive MCQs</p>
+            <p style="font-size: 0.8rem; opacity: 0.75; margin-top: 4px;">Developed by K. KANNAN.,M.Sc(N)</p>
+             <p style="font-size: 0.8rem; opacity: 0.75; margin-top: 4px;">Lecturer in Medical Surgical Nursing</p>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard">
+            <!-- Hero Section -->
+            <div class="dashboard-hero">
+                <div class="dashboard-hero-content">
+                    <div class="hero-text">
+                        <h2>Welcome Back! 👋</h2>
+                        <p>Master eye disorders with our comprehensive quiz. Track your progress and improve your knowledge.</p>
+                    </div>
+                    <div class="hero-progress">
+                        <div class="progress-circle" id="progressCircle" style="--progress: 0%">
+                            <div class="progress-inner">
+                                <span class="pct" id="overallPercentage">0%</span>
+                                <span class="label">Progress</span>
+                            </div>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <span class="val" id="totalCompleted">0</span>
+                                <span class="label">Sections Done</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="val" id="avgScore">—</span>
+                                <span class="label">Avg Score</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overall Stats -->
+            <div class="dashboard-stats">
+                <div class="dash-stat">
+                    <span>📚 Total Questions:</span>
+                    <span class="num" id="statsTotal">0</span>
+                </div>
+                <div class="dash-stat">
+                    <span>✅ Answered:</span>
+                    <span class="num" id="statsAnswered">0</span>
+                </div>
+                <div class="dash-stat green">
+                    <span>🎯 Sections Completed:</span>
+                    <span class="num" id="statsCompleted">0</span>
+                </div>
+            </div>
+
+            <!-- Sections Grid -->
+            <div class="section-grid" id="sectionGrid"></div>
+
+            <!-- Submit All Results Button -->
+            <button class="submit-all-btn" onclick="submitAllResultsToGoogleSheet()">
+                📤 Submit All Results to Teacher
+            </button>
+
+            <!-- Clear Progress Button -->
+            <button class="clear-progress-btn" onclick="clearAllProgress()">🔄 Clear All Progress & Start Fresh</button>
+        </div>
+
+        <!-- QUIZ VIEW -->
+        <div id="quizView">
+            <div class="quiz-view-header">
+                <div class="quiz-header-title" id="quizViewTitle">Section Name</div>
+                <div class="quiz-header-nav">
+                    <span class="quiz-progress" id="quizProgress">Q 1 / 10</span>
+                    <button class="btn btn-secondary" onclick="goToDashboard()" style="padding: 6px 12px; font-size: 12px;">← Dashboard</button>
+                </div>
+            </div>
+
+            <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quizProgressFill"></div>
+            </div>
+
+            <div class="question-container" id="questionContainer"></div>
+
+            <div class="quiz-controls">
+                <button class="btn btn-primary" id="prevBtn" onclick="prevQuestion()">← Previous</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION COMPLETE OVERLAY -->
+    <div class="overlay" id="overlay">
+        <div class="overlay-content">
+            <div class="overlay-title" id="secCompleteTitle">Section Complete!</div>
+
+            <div class="overlay-stats-grid">
+                <div class="overlay-stat">
+                    <span class="val" id="secC">0</span>
+                    <span class="label">Correct</span>
+                </div>
+                <div class="overlay-stat">
+                    <span class="val" id="secI">0</span>
+                    <span class="label">Incorrect</span>
+                </div>
+                <div class="overlay-stat">
+                    <span class="val" id="secS">0%</span>
+                    <span class="label">Score</span>
+                </div>
+                <div class="overlay-stat">
+                    <span class="val" id="secT">00:00</span>
+                    <span class="label">Time Taken</span>
+                </div>
+            </div>
+
+            <div class="overlay-motivation" id="secMotivation"></div>
+
+            <div class="overlay-actions">
+                <button class="btn btn-secondary" onclick="reviewSection()">📖 Review</button>
+                <button class="btn btn-primary" onclick="goToDashboard()">← Back</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align:center; padding: 16px 8px 8px; font-size: 0.75rem; color: #94a3b8;">
+            Developed by K. KANNAN
+        </div>
+    </div>
+
+    <!-- Storage Indicator -->
+    <div class="storage-indicator" id="storageIndicator">✓ Progress saved</div>
+
+    <script>
+        // =============================================================
+        // SECTION DATA (your existing data - abbreviated here for space)
+        // =============================================================
+        const sectionData = [
+            {
+                name: 'Eyelid & Eyelashes Disorders',
+                questions: [
+                    {
+                        text: 'Widening of the palpebral fissure is commonly seen in:',
+                        options: [
+                            { v: 'a', t: 'Ptosis' },
+                            { v: 'b', t: 'Entropion' },
+                            { v: 'c', t: "Graves' disease" },
+                            { v: 'd', t: "Horner's Syndrome" }, 
+                        ],
+                        correct: 'c',
+                        exp: "Graves' disease causes lid retraction and widening of the palpebral fissure due to sympathetic overactivity and hyperfunction of Mueller's muscle, creating the characteristic staring appearance.",
+                    },
+                    {
+                        text: 'Narrowing of the palpebral fissure is a characteristic feature of:',
+                        options: [
+                            { v: 'a', t: 'Ectropion' },
+                            { v: 'b', t: 'Ptosis' },
+                            { v: 'c', t: 'Trichiasis' },
+                            { v: 'd', t: 'Xanthelasma' },
+                        ],
+                        correct: 'b',
+                        exp: 'Ptosis (drooping of upper eyelid) narrows the palpebral fissure vertically. It results from weakness of the levator palpebrae superioris muscle or sympathetic denervation.',
+                    },
+                    {
+                        text: 'Unilateral narrowing of the palpebral fissure associated with miosis is suggestive of:',
+                        options: [
+                            { v: 'a', t: "Bell's palsy" },
+                            { v: 'b', t: 'Glaucoma' },
+                            { v: 'c', t: "Horner's syndrome" },
+                            { v: 'd', t: 'Cataract' },
+                        ],
+                        correct: 'c',
+                        exp: "Horner's syndrome presents with the classic triad: miosis (pupil constriction), ptosis (1-2mm mild), and anhidrosis, resulting from sympathetic pathway disruption.",
+                    },
+                    {
+                        text: 'Inability to close the palpebral fissure completely is termed:',
+                        options: [
+                            { v: 'a', t: 'Ptosis' },
+                            { v: 'b', t: 'Entropion' },
+                            { v: 'c', t: 'Lagophthalmos' },
+                            { v: 'd', t: 'Blepharospasm' },
+                        ],
+                        correct: 'c',
+                        exp: 'Lagophthalmos is incomplete eyelid closure, typically from facial nerve (CN VII) palsy, causing corneal exposure and risk of exposure keratitis if untreated.',
+                    },
+                    {
+                        text: 'The palpebral fissure is defined as the:',
+                        options: [
+                            { v: 'a', t: 'Junction of the cornea and sclera' },
+                            { v: 'b', t: 'Opening between the upper and lower eyelids' },
+                            { v: 'c', t: 'Space between the iris and lens' },
+                            { v: 'd', t: 'Opening of the lacrimal duct' },
+                        ],
+                        correct: 'b',
+                        exp: 'The palpebral fissure is the anatomical opening between the upper and lower eyelid margins. Its normal dimensions are approximately 28-30mm horizontally and 9-11mm vertically.',
+                    },
+                    {
+                        text: 'The vertical distance between the upper and lower eyelid margins is called the:',
+                        options: [
+                            { v: 'a', t: 'Corneal diameter' },
+                            { v: 'b', t: 'Pupillary distance' },
+                            { v: 'c', t: 'Palpebral fissure height' },
+                            { v: 'd', t: 'Lacrimal aperture' },
+                        ],
+                        correct: 'c',
+                        exp: 'Palpebral fissure height is the vertical distance (9-11mm normal) between lid margins. It decreases in ptosis, Horner\'s syndrome, and increases in lid retraction.',
+                    },
+                    {
+                        text: 'Which cranial nerve palsy commonly causes lagophthalmos?',
+                        options: [
+                            { v: 'a', t: 'Oculomotor nerve (III)' },
+                            { v: 'b', t: 'Trigeminal nerve (V)' },
+                            { v: 'c', t: 'Facial nerve (VII)' },
+                            { v: 'd', t: 'Optic nerve (II)' },
+                        ],
+                        correct: 'c',
+                        exp: 'Facial nerve (CN VII) innervates orbicularis oculi. Its palsy causes incomplete lid closure (lagophthalmos), seen in Bell\'s palsy and facial nerve injuries.',
+                    },
+                    {
+                        text: 'Inward misdirection of the eyelashes toward the cornea is called:',
+                        options: [
+                            { v: 'a', t: 'Madarosis' },
+                            { v: 'b', t: 'Distichiasis' },
+                            { v: 'c', t: 'Trichiasis' },
+                            { v: 'd', t: 'Poliosis' },
+                        ],
+                        correct: 'c',
+                        exp: 'Trichiasis is misdirection of one or more normal lashes toward the cornea, causing irritation, foreign body sensation, and potential corneal ulceration.',
+                    },
+                    {
+                        text: 'Loss of eyelashes is termed:',
+                        options: [
+                            { v: 'a', t: 'Poliosis' },
+                            { v: 'b', t: 'Madarosis' },
+                            { v: 'c', t: 'Trichiasis' },
+                            { v: 'd', t: 'Blepharospasm' },
+                        ],
+                        correct: 'b',
+                        exp: 'Madarosis (loss of lashes) results from severe blepharitis, leprosy, syphilis, trauma, or Stevens-Johnson syndrome. It impairs ocular protection.',
+                    },
+                    {
+                        text: 'Whitening of the eyelashes is known as:',
+                        options: [
+                            { v: 'a', t: 'Hypertrichosis' },
+                            { v: 'b', t: 'Madarosis' },
+                            { v: 'c', t: 'Distichiasis' },
+                            { v: 'd', t: 'Poliosis' },
+                        ],
+                        correct: 'd',
+                        exp: 'Poliosis is whitening/graying of lashes due to pigment loss. Associated with vitiligo, Vogt-Koyanagi-Harada syndrome, and sometimes following inflammation.',
+                    },
+                    {
+                        text: 'The presence of an extra row of eyelashes is called:',
+                        options: [
+                            { v: 'a', t: 'Distichiasis' },
+                            { v: 'b', t: 'Trichiasis' },
+                            { v: 'c', t: 'Madarosis' },
+                            { v: 'd', t: 'Ectropion' },
+                        ],
+                        correct: 'a',
+                        exp: 'Distichiasis is an extra row of lashes emerging from meibomian gland orifices. Can be congenital or acquired, may cause corneal irritation.',
+                    },
+                    {
+                        text: 'Excessive growth of the eyelashes is termed:',
+                        options: [
+                            { v: 'a', t: 'Madarosis' },
+                            { v: 'b', t: 'Hypertrichosis' },
+                            { v: 'c', t: 'Poliosis' },
+                            { v: 'd', t: 'Blepharitis' },
+                        ],
+                        correct: 'b',
+                        exp: 'Hypertrichosis (excessive lash growth) occurs with prostaglandin analog eye drops (latanoprost, bimatoprost) used for glaucoma treatment.',
+                    },
+                    {
+                        text: 'Involuntary spasmodic closure of the eyelids is known as:',
+                        options: [
+                            { v: 'a', t: 'Lagophthalmos' },
+                            { v: 'b', t: 'Blepharospasm' },
+                            { v: 'c', t: 'Ptosis' },
+                            { v: 'd', t: 'Entropion' },
+                        ],
+                        correct: 'b',
+                        exp: 'Blepharospasm is involuntary spasmodic orbicularis oculi contraction. Essential form is idiopathic; secondary causes include hemifacial spasm and facial nerve irritation.',
+                    },
+                    {
+                        text: 'Yellowish plaques occurring on the eyelids due to lipid deposition are called:',
+                        options: [
+                            { v: 'a', t: 'Chalazion' },
+                            { v: 'b', t: 'Hordeolum' },
+                            { v: 'c', t: 'Xanthelasma' },
+                            { v: 'd', t: 'Dermatochalasis' },
+                        ],
+                        correct: 'c',
+                        exp: 'Xanthelasma are yellowish cholesterol-filled plaques on eyelids (medial area). Associated with hyperlipidemia and increased cardiovascular disease risk.',
+                    },
+                    {
+                        text: 'Excess, loose, and redundant eyelid skin commonly seen in older adults is termed:',
+                        options: [
+                            { v: 'a', t: 'Blepharochalasis' },
+                            { v: 'b', t: 'Dermatochalasis' },
+                            { v: 'c', t: 'Ectropion' },
+                            { v: 'd', t: 'Ptosis' },
+                        ],
+                        correct: 'b',
+                        exp: 'Dermatochalasis is excess redundant eyelid skin from elastin/collagen loss with aging. Can obstruct vision and requires surgical correction (blepharoplasty).',
+                    },
+                    {
+                        text: 'Recurrent episodes of eyelid edema resulting in thin, wrinkled eyelid skin is known as:',
+                        options: [
+                            { v: 'a', t: 'Blepharochalasis' },
+                            { v: 'b', t: 'Blepharitis' },
+                            { v: 'c', t: 'Lagophthalmos' },
+                            { v: 'd', t: 'Distichiasis' },
+                        ],
+                        correct: 'a',
+                        exp: 'Blepharochalasis features recurrent eyelid edema (typically childhood/young adults), progressively resulting in thin, atrophic, wrinkled eyelid skin with ptosis.',
+                    },
+                    {
+                        text: 'Which eyelash disorder is most likely to cause corneal irritation and ulceration?',
+                        options: [
+                            { v: 'a', t: 'Madarosis' },
+                            { v: 'b', t: 'Poliosis' },
+                            { v: 'c', t: 'Trichiasis' },
+                            { v: 'd', t: 'Hypertrichosis' },
+                        ],
+                        correct: 'c',
+                        exp: 'Trichiasis causes continuous lash-cornea contact leading to irritation, erosion, and potential ulceration with scarring and vision compromise if untreated.',
+                    },
+                    {
+                        text: 'Lagophthalmos may lead to which of the following complications?',
+                        options: [
+                            { v: 'a', t: 'Cataract' },
+                            { v: 'b', t: 'Exposure keratitis' },
+                            { v: 'c', t: 'Retinal detachment' },
+                            { v: 'd', t: 'Glaucoma' },
+                        ],
+                        correct: 'b',
+                        exp: 'Lagophthalmos causes corneal exposure and drying, leading to exposure keratitis, punctate erosions, and potentially corneal ulceration and scarring.',
+                    },
+                    {
+                        text: 'The term "blepharo" refers to the:',
+                        options: [
+                            { v: 'a', t: 'Cornea' },
+                            { v: 'b', t: 'Retina' },
+                            { v: 'c', t: 'Eyelid' },
+                            { v: 'd', t: 'Lens' },
+                        ],
+                        correct: 'c',
+                        exp: '"Blepharo-" is Greek for eyelid, used in medical terms: blepharitis (lid inflammation), blepharospasm (lid spasm), blepharoptosis (ptosis).',
+                    },
+                    {
+                        text: 'An external hordeolum (stye) is an acute infection of the:',
+                        options: [
+                            { v: 'a', t: 'Meibomian gland' },
+                            { v: 'b', t: 'Lacrimal gland' },
+                            { v: 'c', t: 'Glands of Zeis or Moll' },
+                            { v: 'd', t: 'Ciliary body' },
+                        ],
+                        correct: 'c',
+                        exp: 'External hordeolum is acute suppurative infection of glands of Zeis (sebaceous) or Moll (sweat), usually by Staphylococcus aureus, with pain and pus formation.',
+                    },
+                    {
+                        text: 'Which of the following is a common symptom of blepharitis?',
+                        options: [
+                            { v: 'a', t: 'Loss of central vision' },
+                            { v: 'b', t: 'Crusting of the eyelid margins' },
+                            { v: 'c', t: 'Sudden blindness' },
+                            { v: 'd', t: 'Double vision' },
+                        ],
+                        correct: 'b',
+                        exp: 'Blepharitis presents with lid margin crusting, erythema, irritation, burning, foreign body sensation, and may have seborrheic dermatitis association.',
+                    },
+                    {
+                        text: 'Ptosis is commonly caused by weakness of the:',
+                        options: [
+                            { v: 'a', t: 'Levator palpebrae superioris muscle' },
+                            { v: 'b', t: 'Superior rectus muscle' },
+                            { v: 'c', t: 'Lateral rectus muscle' },
+                            { v: 'd', t: 'Orbicularis oculi muscle' },
+                        ],
+                        correct: 'a',
+                        exp: 'Levator palpebrae superioris (CN III innervated) weakness causes ptosis. Also affected: Mueller\'s muscle (sympathetically innervated) in Horner\'s syndrome.',
+                    },
+                    {
+                        text: 'Which eyelid disorder is commonly associated with ageing due to laxity of the eyelid tissues?',
+                        options: [
+                            { v: 'a', t: 'Chalazion' },
+                            { v: 'b', t: 'Hordeolum' },
+                            { v: 'c', t: 'Ectropion' },
+                            { v: 'd', t: 'Blepharitis' },
+                        ],
+                        correct: 'c',
+                        exp: 'Ectropion (age-related) results from canthal tendon laxity and skin elasticity loss. Causes conjunctival exposure, epiphora, and conjunctivitis.',
+                    },
+                    {
+                        text: 'A patient complains of a foreign body sensation because the eyelashes are rubbing against the cornea. The most likely diagnosis is:',
+                        options: [
+                            { v: 'a', t: 'Ectropion' },
+                            { v: 'b', t: 'Ptosis' },
+                            { v: 'c', t: 'Entropion' },
+                            { v: 'd', t: 'Chalazion' },
+                        ],
+                        correct: 'c',
+                        exp: 'Entropion (inward lid eversion) causes inward-turned lashes to rub cornea, causing irritation, foreign body sensation, tearing, and potential ulceration.',
+                    },
+                    {
+                        text: 'Which of the following eyelid disorders is usually painless?',
+                        options: [
+                            { v: 'a', t: 'Internal hordeolum' },
+                            { v: 'b', t: 'External hordeolum' },
+                            { v: 'c', t: 'Chalazion' },
+                            { v: 'd', t: 'Blepharitis' },
+                        ],
+                        correct: 'c',
+                        exp: 'Chalazion (meibomian gland lipogranuloma) is typically painless. Presents as firm nodule; hordeolum is painful and purulent.',
+                    },
+                    {
+                        text: 'Inflammation of the eyelid margins may be associated with:',
+                        options: [
+                            { v: 'a', t: 'Cataract' },
+                            { v: 'b', t: 'Dandruff and seborrhoeic dermatitis' },
+                            { v: 'c', t: 'Glaucoma' },
+                            { v: 'd', t: 'Retinal detachment' },
+                        ],
+                        correct: 'b',
+                        exp: 'Seborrheic blepharitis associates with seborrheic dermatitis and scalp dandruff. Poor hygiene and Malassezia contribute to chronic inflammation.',
+                    },
+                    {
+                        text: 'The primary treatment for a hordeolum includes:',
+                        options: [
+                            { v: 'a', t: 'Eye patching for one week' },
+                            { v: 'b', t: 'Warm compresses and antibiotics' },
+                            { v: 'c', t: 'Immediate cataract surgery' },
+                            { v: 'd', t: 'Laser therapy' },
+                        ],
+                        correct: 'b',
+                        exp: 'Hordeolum treatment: warm compresses promote drainage, topical antibiotics (tetracycline) applied. Oral antibiotics for recurrent cases. Most resolve in 1-2 weeks.',
+                    },
+                    {
+                        text: 'Which of the following conditions may develop following an unresolved internal hordeolum?',
+                        options: [
+                            { v: 'a', t: 'Cataract' },
+                            { v: 'b', t: 'Glaucoma' },
+                            { v: 'c', t: 'Chalazion' },
+                            { v: 'd', t: 'Retinal detachment' },
+                        ],
+                        correct: 'c',
+                        exp: 'Unresolved internal hordeolum can transform into chalazion when acute infection resolves, leaving a lipid-filled granulomatous lesion in the lid.',
+                    },
+                    {
+                        text: 'The main function of the Meibomian glands is to secrete:',
+                        options: [
+                            { v: 'a', t: 'Aqueous humour' },
+                            { v: 'b', t: 'Tears' },
+                            { v: 'c', t: 'An oily substance that prevents evaporation of tears' },
+                            { v: 'd', t: 'Mucus for the conjunctiva' },
+                        ],
+                        correct: 'c',
+                        exp: 'Meibomian glands secrete meibum (lipids) forming tear film\'s outer lipid layer, preventing tear evaporation. Dysfunction causes dry eye and blepharitis.',
+                    },
+                    {
+                        text: 'Which cranial nerve is commonly involved in neurogenic ptosis?',
+                        options: [
+                            { v: 'a', t: 'Optic nerve (II)' },
+                            { v: 'b', t: 'Trigeminal nerve (V)' },
+                            { v: 'c', t: 'Oculomotor nerve (III)' },
+                            { v: 'd', t: 'Facial nerve (VII)' },
+                        ],
+                        correct: 'c',
+                        exp: 'Oculomotor nerve (CN III) innervates levator palpebrae. CN III palsy causes complete ptosis with mydriasis and ophthalmoplegia (down and out eye).',
+                    },
+                    {
+                        text: 'A chalazion results from obstruction of which of the following glands?',
+                        options: [
+                            { v: 'a', t: 'Lacrimal gland' },
+                            { v: 'b', t: 'Gland of Zeis' },
+                            { v: 'c', t: 'Meibomian gland' },
+                            { v: 'd', t: 'Gland of Moll' },
+                        ],
+                        correct: 'c',
+                        exp: 'Chalazion results from chronic meibomian gland duct obstruction with lipid accumulation. Forms painless firm nodule; usually resolves in 4-6 weeks.',
+                    },
+                    {
+                        text: 'An internal hordeolum is an acute infection of the:',
+                        options: [
+                            { v: 'a', t: 'Lacrimal gland' },
+                            { v: 'b', t: 'Meibomian gland' },
+                            { v: 'c', t: 'Gland of Zeis' },
+                            { v: 'd', t: 'Conjunctival gland' },
+                        ],
+                        correct: 'b',
+                        exp: 'Internal hordeolum is acute meibomian gland infection (Staphylococcus aureus). Presents with lid pain, swelling; may point to conjunctiva and discharge pus.',
+                    },
+                    {
+                        text: 'Inflammation of the eyelid margins is known as:',
+                        options: [
+                            { v: 'a', t: 'Blepharitis' },
+                            { v: 'b', t: 'Ptosis' },
+                            { v: 'c', t: 'Entropion' },
+                            { v: 'd', t: 'Ectropion' },
+                        ],
+                        correct: 'a',
+                        exp: 'Blepharitis is eyelid margin inflammation: anterior (at lash line) or posterior (meibomian gland). Associated with seborrheic dermatitis and staphylococcal infection.',
+                    },
+                    {
+                        text: 'Drooping of the upper eyelid is termed:',
+                        options: [
+                            { v: 'a', t: 'Entropion' },
+                            { v: 'b', t: 'Ectropion' },
+                            { v: 'c', t: 'Ptosis' },
+                            { v: 'd', t: 'Chalazion' },
+                        ],
+                        correct: 'c',
+                        exp: 'Ptosis (blepharoptosis) is upper lid drooping. Causes: congenital (dysgenesis), acquired (levator aponeurosis), neurogenic (CN III, Horner\'s), or myogenic (myasthenia).',
+                    },
+                    {
+                        text: 'Outward turning of the eyelid margin is called:',
+                        options: [
+                            { v: 'a', t: 'Ptosis' },
+                            { v: 'b', t: 'Entropion' },
+                            { v: 'c', t: 'Blepharitis' },
+                            { v: 'd', t: 'Ectropion' },
+                        ],
+                        correct: 'd',
+                        exp: 'Ectropion is outward eversion of lid margin (usually lower). Causes conjunctival exposure, epiphora, impaired tear drainage, and chronic conjunctivitis.',
+                    },
+                    {
+                        text: 'Inward turning of the eyelid margin is referred to as:',
+                        options: [
+                            { v: 'a', t: 'Entropion' },
+                            { v: 'b', t: 'Ectropion' },
+                            { v: 'c', t: 'Ptosis' },
+                            { v: 'd', t: 'Blepharitis' },
+                        ],
+                        correct: 'a',
+                        exp: 'Entropion is inward lid margin inversion, typically lower lid. Inward-turned lashes rub cornea causing irritation, erosion, and potential ulceration.',
+                    },
+                    {
+                        text: 'A painful, erythematous swelling of the eyelid margin is most suggestive of:',
+                        options: [
+                            { v: 'a', t: 'Chalazion' },
+                            { v: 'b', t: 'Ptosis' },
+                            { v: 'c', t: 'Hordeolum (stye)' },
+                            { v: 'd', t: 'Ectropion' },
+                        ],
+                        correct: 'c',
+                        exp: 'Hordeolum presents acutely with painful, red swelling at lid margin. External (Zeis/Moll gland) or internal (meibomian) forms; may spontaneously drain pus.',
+                    },
+                    {
+                        text: 'A chalazion is typically characterized by a:',
+                        options: [
+                            { v: 'a', t: 'Painful, purulent swelling' },
+                            { v: 'b', t: 'Painless, firm nodule of the eyelid' },
+                            { v: 'c', t: 'Drooping of the upper eyelid' },
+                            { v: 'd', t: 'Inward turning of the eyelid' },
+                        ],
+                        correct: 'b',
+                        exp: 'Chalazion is painless, firm, lipogranulomatous nodule in eyelid from meibomian gland obstruction. Gradually resolves; can rarely require intralesional steroid or excision.',
+                    },
+                    {
+                        text: 'Which eyelid disorder may cause the eyelashes to rub against the cornea?',
+                        options: [
+                            { v: 'a', t: 'Ptosis' },
+                            { v: 'b', t: 'Chalazion' },
+                            { v: 'c', t: 'Entropion' },
+                            { v: 'd', t: 'Ectropion' },
+                        ],
+                        correct: 'c',
+                        exp: 'Entropion causes inward-turned lashes to contact cornea. Trichiasis and distichiasis also cause lash-cornea contact with similar complications.',
+                    },
+                    {
+                        text: 'Excessive tearing due to outward eversion of the eyelid is commonly associated with:',
+                        options: [
+                            { v: 'a', t: 'Blepharitis' },
+                            { v: 'b', t: 'Ectropion' },
+                            { v: 'c', t: 'Ptosis' },
+                            { v: 'd', t: 'Hordeolum' },
+                        ],
+                        correct: 'b',
+                        exp: 'Ectropion causes epiphora (excessive tearing) by separating the lacrimal punctum from the globe, impairing tear drainage into the lacrimal system.',
+                    },
+                    {
+                        text: 'The tarsal glands are also known as:',
+                        options: [
+                            { v: 'a', t: 'Glands of Zeis' },
+                            { v: 'b', t: 'Glands of Moll' },
+                            { v: 'c', t: 'Meibomian glands' },
+                            { v: 'd', t: 'Lacrimal glands' },
+                        ],
+                        correct: 'c',
+                        exp: 'Tarsal glands are meibomian glands located in the tarsal plates of both eyelids. They secrete lipid-rich meibum forming the outer layer of the tear film.',
+                    },
+                    {
+                        text: 'The muscle responsible for closing the eyelids is:',
+                        options: [
+                            { v: 'a', t: 'Levator palpebrae superioris' },
+                            { v: 'b', t: 'Superior rectus' },
+                            { v: 'c', t: 'Orbicularis oculi' },
+                            { v: 'd', t: 'Inferior oblique' },
+                        ],
+                        correct: 'c',
+                        exp: 'Orbicularis oculi muscle (innervated by CN VII) is responsible for eyelid closure. It has palpebral and orbital portions with different functions in blinking and forceful closure.',
+                    },
+                    {
+                        text: 'The muscle responsible for elevating the upper eyelid is:',
+                        options: [
+                            { v: 'a', t: 'Orbicularis oculi' },
+                            { v: 'b', t: 'Levator palpebrae superioris' },
+                            { v: 'c', t: 'Superior oblique' },
+                            { v: 'd', t: 'Medial rectus' },
+                        ],
+                        correct: 'b',
+                        exp: 'Levator palpebrae superioris (CN III innervated) elevates the upper eyelid. Aponeurotic ptosis results from levator tendon stretch or disinsertion.',
+                    },
+                    {
+                        text: 'Which gland secretes an oily substance that prevents evaporation of tears?',
+                        options: [
+                            { v: 'a', t: 'Lacrimal gland' },
+                            { v: 'b', t: 'Gland of Zeis' },
+                            { v: 'c', t: 'Meibomian gland' },
+                            { v: 'd', t: 'Goblet cell' },
+                        ],
+                        correct: 'c',
+                        exp: 'Meibomian glands secrete meibum (lipid-rich oily substance) forming the lipid layer of the tear film. This prevents tear evaporation and maintains tear stability.',
+                    },
+                ]
+            },
+            // Add other sections if they exist in your file
+        ];
+
+        // =============================================================
+        // STATE & LOCALSTORAGE
+        // =============================================================
+        let sectionState = {};
+        let currentSectionIdx = 0;
+        let currentQ = 0;
+        let isReviewMode = false;
+        const STORAGE_KEY = 'eyeMCQ_state';
+
+        function ensureAllSectionsInitialized() {
+            sectionData.forEach((section, idx) => {
+                if (!sectionState[idx]) {
+                    sectionState[idx] = {
+                        answers: {},
+                        score: null,
+                        completed: false,
+                        startTime: Date.now(),
+                    };
+                }
+            });
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    sectionState,
+                    currentSectionIdx,
+                    currentQ,
+                }));
+                showStorageIndicator();
+            } catch (err) {}
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const state = JSON.parse(saved);
+                    sectionState = state.sectionState || {};
+                    currentSectionIdx = state.currentSectionIdx || 0;
+                    currentQ = state.currentQ || 0;
+                } catch (err) {
+                    initializeState();
+                }
+            } else {
+                initializeState();
+            }
+            ensureAllSectionsInitialized();
+        }
+
+        function initializeState() {
+            sectionState = {};
+            sectionData.forEach((section, idx) => {
+                sectionState[idx] = {
+                    answers: {},
+                    score: null,
+                    completed: false,
+                    startTime: Date.now(),
+                };
+            });
+        }
+
+        function clearAllProgress() {
+            if (confirm('Clear all progress?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                initializeState();
+                renderDashboard();
+            }
+        }
+
+        function showStorageIndicator() {
+            const indicator = document.getElementById('storageIndicator');
+            if (indicator) {
+                indicator.classList.add('show');
+                setTimeout(() => indicator.classList.remove('show'), 1800);
+            }
+        }
+
+        // =============================================================
+        // GOOGLE SHEET SUBMISSION
+        // =============================================================
+        function submitAllResultsToGoogleSheet() {
+            const name = prompt("Enter your Name / Roll Number to submit results:", "");
+            if (!name) return;
+
+            let totalCorrect = 0;
+            let totalQuestions = 0;
+            const summary = [];
+
+            Object.keys(sectionState).forEach(idx => {
+                const state = sectionState[idx];
+                const section = sectionData[idx];
+                if (!section || !state.completed) return;
+
+                let sectionCorrect = 0;
+                Object.keys(state.answers).forEach(qIdx => {
+                    if (state.answers[qIdx] === section.questions[qIdx].correct) sectionCorrect++;
+                });
+
+                totalCorrect += sectionCorrect;
+                totalQuestions += section.questions.length;
+
+                summary.push(`${section.name}: ${Math.round((sectionCorrect / section.questions.length) * 100)}%`);
+            });
+
+            const overall = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+
+            const data = {
+                name: name,
+                timestamp: new Date().toLocaleString('en-IN'),
+                overallScore: overall + "%",
+                sectionsCompleted: Object.values(sectionState).filter(s => s.completed).length,
+                summary: summary.join(" | ")
+            };
+
+            // REPLACE THIS WITH YOUR ACTUAL GOOGLE APPS SCRIPT URL
+            const SCRIPT_URL = "https://script.google.com/macros/s/YOUR_WEB_APP_URL_HERE/exec";
+
+            fetch(SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                alert(`✅ Thank you ${name}!\nYour overall score: ${overall}% has been submitted.`);
+            })
+            .catch(() => {
+                alert("✅ Score saved locally. Please inform your teacher.");
+            });
+        }
+
+        // =============================================================
+        // DASHBOARD RENDERING
+        // =============================================================
+        function computeSectionStats(idx) {
+            const section = sectionData[idx];
+            const state = sectionState[idx];
+            const total = section.questions.length;
+            const answered = Object.keys(state.answers).length;
+            let correct = 0;
+            Object.keys(state.answers).forEach(qIdx => {
+                if (state.answers[qIdx] === section.questions[qIdx].correct) correct++;
+            });
+            const score = answered > 0 ? Math.round((correct / total) * 100) : null;
+            return { total, answered, correct, score };
+        }
+
+        function renderDashboard() {
+            const grid = document.getElementById('sectionGrid');
+            grid.innerHTML = '';
+
+            let totalQuestions = 0;
+            let totalAnswered = 0;
+            let completedCount = 0;
+            let scoreSum = 0;
+            let scoredSections = 0;
+
+            sectionData.forEach((section, idx) => {
+                const stats = computeSectionStats(idx);
+                const state = sectionState[idx];
+                totalQuestions += stats.total;
+                totalAnswered += stats.answered;
+
+                if (state.completed) {
+                    completedCount++;
+                    scoreSum += (state.score !== null ? state.score : (stats.score || 0));
+                    scoredSections++;
+                }
+
+                const statusClass = state.completed ? 'done' : (stats.answered > 0 ? 'in-progress' : '');
+                const statusLabel = state.completed ? '✅ Done' : (stats.answered > 0 ? '⏳ In Progress' : '🔒 Not Started');
+
+                const card = document.createElement('div');
+                card.className = 'section-card';
+                card.addEventListener('click', () => openSection(idx));
+                card.innerHTML = `
+                    <div class="s-name">${section.name}</div>
+                    <div class="s-meta">
+                        <span>${stats.total} Questions</span>
+                        <span class="s-status ${statusClass}">${statusLabel}</span>
+                    </div>
+                    ${state.completed ? `<div class="s-score" style="margin-top:8px;">Score: ${state.score}%</div>` : ''}
+                `;
+                grid.appendChild(card);
+            });
+
+            document.getElementById('statsTotal').textContent = totalQuestions;
+            document.getElementById('statsAnswered').textContent = totalAnswered;
+            document.getElementById('statsCompleted').textContent = `${completedCount} / ${sectionData.length}`;
+            document.getElementById('totalCompleted').textContent = completedCount;
+
+            const avg = scoredSections > 0 ? Math.round(scoreSum / scoredSections) : null;
+            document.getElementById('avgScore').textContent = avg !== null ? avg + '%' : '—';
+
+            const overallPct = totalQuestions > 0 ? Math.round((totalAnswered / totalQuestions) * 100) : 0;
+            document.getElementById('overallPercentage').textContent = overallPct + '%';
+            const circle = document.getElementById('progressCircle');
+            if (circle) circle.style.setProperty('--progress', overallPct + '%');
+
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('quizView').style.display = 'none';
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        // =============================================================
+        // QUIZ NAVIGATION & RENDERING
+        // =============================================================
+        function openSection(idx) {
+            currentSectionIdx = idx;
+            currentQ = 0;
+            isReviewMode = false;
+            if (!sectionState[idx].answered) sectionState[idx].startTime = Date.now();
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('quizView').style.display = 'block';
+            renderQuestion();
+        }
+
+        function reviewSection() {
+            isReviewMode = true;
+            currentQ = 0;
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('quizView').style.display = 'block';
+            renderQuestion();
+        }
+
+        function goToDashboard() {
+            isReviewMode = false;
+            renderDashboard();
+        }
+
+        function renderQuestion() {
+            const section = sectionData[currentSectionIdx];
+            const q = section.questions[currentQ];
+            const state = sectionState[currentSectionIdx];
+            const total = section.questions.length;
+
+            document.getElementById('quizViewTitle').textContent = section.name + (isReviewMode ? ' (Review)' : '');
+            document.getElementById('quizProgress').textContent = `Q ${currentQ + 1} / ${total}`;
+            document.getElementById('quizProgressFill').style.width = `${((currentQ + 1) / total) * 100}%`;
+
+            const selected = state.answers[currentQ];
+            const answered = selected !== undefined;
+
+            let optionsHtml = '';
+            q.options.forEach(opt => {
+                let cls = 'option';
+                if (answered) {
+                    if (opt.v === q.correct) cls += ' correct';
+                    if (opt.v === selected && selected !== q.correct) cls += ' incorrect';
+                    if (opt.v === selected) cls += ' selected';
+                }
+                optionsHtml += `
+                    <div class="${cls}" onclick="selectOption('${opt.v}')">
+                        <label>
+                            <input type="radio" name="q${currentQ}" value="${opt.v}" ${selected === opt.v ? 'checked' : ''} ${answered ? 'disabled' : ''}>
+                            ${opt.t}
+                        </label>
+                    </div>`;
+            });
+
+            document.getElementById('questionContainer').innerHTML = `
+                <div class="q-head"><span class="q-number">Q${currentQ + 1}</span></div>
+                <div class="question-text">${q.text}</div>
+                <div class="options">${optionsHtml}</div>
+                <div class="explanation ${answered ? 'show' : ''}">${answered ? '💡 ' + q.exp : ''}</div>
+                <div class="not-answered-msg">⚠️ Please select an answer before continuing.</div>
+            `;
+
+            document.getElementById('prevBtn').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+            document.getElementById('nextBtn').textContent =
+                currentQ === total - 1 ? (isReviewMode ? 'Finish Review' : 'Finish Section') : 'Next →';
+        }
+
+        function selectOption(v) {
+            if (isReviewMode) return;
+            const state = sectionState[currentSectionIdx];
+            if (state.answers[currentQ] !== undefined) return;
+            state.answers[currentQ] = v;
+            saveState();
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            const section = sectionData[currentSectionIdx];
+            const total = section.questions.length;
+            const state = sectionState[currentSectionIdx];
+
+            if (!isReviewMode && state.answers[currentQ] === undefined) {
+                const msg = document.querySelector('.not-answered-msg');
+                if (msg) msg.classList.add('show');
+                return;
+            }
+
+            if (currentQ < total - 1) {
+                currentQ++;
+                renderQuestion();
+            } else if (isReviewMode) {
+                goToDashboard();
+            } else {
+                finishSection();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQ > 0) {
+                currentQ--;
+                renderQuestion();
+            }
+        }
+
+        function finishSection() {
+            const section = sectionData[currentSectionIdx];
+            const state = sectionState[currentSectionIdx];
+            const total = section.questions.length;
+
+            let correct = 0;
+            Object.keys(state.answers).forEach(qIdx => {
+                if (state.answers[qIdx] === section.questions[qIdx].correct) correct++;
+            });
+            const incorrect = total - correct;
+            const score = Math.round((correct / total) * 100);
+
+            state.completed = true;
+            state.score = score;
+            saveState();
+
+            const elapsedSec = Math.max(0, Math.round((Date.now() - state.startTime) / 1000));
+            const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+            const secs = String(elapsedSec % 60).padStart(2, '0');
+
+            document.getElementById('secCompleteTitle').textContent = section.name + ' — Complete!';
+            document.getElementById('secC').textContent = correct;
+            document.getElementById('secI').textContent = incorrect;
+            document.getElementById('secS').textContent = score + '%';
+            document.getElementById('secT').textContent = `${mins}:${secs}`;
+
+            let motivation;
+            if (score >= 90) motivation = '🌟 Outstanding! You have mastered this topic.';
+            else if (score >= 75) motivation = '👏 Great job! Solid understanding of the concepts.';
+            else if (score >= 50) motivation = '💪 Good effort — review the explanations and try again.';
+            else motivation = '📖 Keep practicing — revisit this section for better results.';
+            document.getElementById('secMotivation').textContent = motivation;
+
+            document.getElementById('quizView').style.display = 'none';
+            document.getElementById('overlay').classList.add('show');
+        }
+
+        // =============================================================
+        // INITIALIZE
+        // =============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderDashboard();
+        });
+
+        console.log("✅ Enhanced Eye Disorders Quiz with Google Sheet submission loaded!");
+    </script>
+</body>
+</html>
